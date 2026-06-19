@@ -1,10 +1,17 @@
-# 🍕 Cloud Pizza Factory - Kubernetes Deployment
+# 🍕 Cloud Pizza Factory - Docker & Kubernetes Deployment
 
 ## 🚀 Project Overview
 
 Cloud Pizza Factory is a Flask-based web application deployed using Docker and Kubernetes.
 
-The main objective of this project is to demonstrate containerization, Kubernetes deployment, self-healing capability, and horizontal scaling of a web application.
+This project demonstrates:
+
+- Docker containerization
+- Kubernetes deployment
+- Kubernetes self-healing
+- Horizontal scaling
+- Container orchestration
+
 
 ---
 
@@ -12,20 +19,8 @@ The main objective of this project is to demonstrate containerization, Kubernete
 
 ![Cloud Pizza Factory Architecture](architecture.png)
 
----
 
-# 🛠️ Technologies Used
-
-- Python Flask
-- Docker
-- Kubernetes
-- Kubernetes Deployment
-- Kubernetes Service
-- Docker Desktop Kubernetes
-
----
-
-# 🏗️ Project Architecture Flow
+### Architecture Flow
 
 ```
 User Browser
@@ -46,196 +41,197 @@ Docker Container
 Flask Application
 ```
 
----
-
-# ⚙️ Implementation Steps
-
-## 1. Flask Application Development
-
-Created a web application using Python Flask.
-
-The application provides a Cloud Pizza Factory interface where users can view pizza options.
 
 ---
 
-# 🐳 Docker Containerization
+# 🛠️ Technologies Used
 
-The Flask application was containerized using Docker.
+| Technology | Purpose |
+|------------|---------|
+| Python Flask | Web Application Development |
+| Docker | Containerization |
+| Kubernetes | Container Orchestration |
+| Deployment | Manage Application Replicas |
+| Service | Expose Application |
 
-### Create Docker Image
+
+---
+
+# 🐳 1. Docker Containerization
+
+## Concept
+
+Docker packages the application and all required dependencies into a container image.
+
+This makes the application portable and easy to deploy.
+
+
+## Docker Image Creation
+
+Command:
 
 ```bash
 docker build -t cloud-pizza:v1 .
 ```
 
-### Check Docker Images
-
-```bash
-docker images
-```
-
-Docker image versions created:
-
-- cloud-pizza:v1
-- cloud-pizza:v2
-- cloud-pizza:v3
-
----
-
-# ☸️ Kubernetes Deployment
-
-The Docker container was deployed on a Kubernetes cluster using Deployment.
-
-### Deploy Application
-
-```bash
-kubectl apply -f deployment.yaml
-```
-
-### Check Deployment Status
-
-```bash
-kubectl get deployments
-```
-
-### Check Running Pods
-
-```bash
-kubectl get pods
-```
-
----
-
-# 🔄 Kubernetes Self-Healing
-
-Kubernetes automatically maintains the desired number of application replicas.
-
-A running pod was manually deleted to test self-healing.
-
-Command used:
-
-```bash
-kubectl delete pod <pod-name>
-```
-
-After deleting the pod, Kubernetes automatically created a new pod.
-
-Verify:
-
-```bash
-kubectl get pods
-```
-
-### Result:
-
-- Failed pod was removed
-- New pod was automatically recreated
-- Application continued running without interruption
-
----
-
-# 📈 Horizontal Scaling
-
-The application was scaled by increasing replicas.
-
-Initial replicas:
-
-```
-2 Pods
-```
-
-Scaled replicas:
-
-```
-5 Pods
-```
-
-Command used:
-
-```bash
-kubectl scale deployment cloud-pizza --replicas=5
-```
-
-Verify:
-
-```bash
-kubectl get pods
-```
-
----
-
-# 🌐 Access Application Locally
-
-The application can be accessed locally using Kubernetes port forwarding.
-
-Start port forwarding:
-
-```bash
-kubectl port-forward service/cloud-pizza-service 8080:80
-```
-
-Open browser:
-
-```
-http://localhost:8080/
-```
-
----
-
-# 📸 Project Screenshots
 
 ## Docker Images
 
 ![Docker Images](screenshots/docker-images.png)
 
+
+
 ---
 
-## Kubernetes Deployment Status
+# ☸️ 2. Kubernetes Deployment
+
+## Concept
+
+Kubernetes Deployment manages application pods and ensures the desired number of replicas are always running.
+
+
+## Deployment Created Using:
+
+```bash
+kubectl apply -f deployment.yaml
+```
+
+
+## Deployment Status
 
 ![Deployment Status](screenshots/deployment-status.png)
 
+
+
 ---
+
+# 📦 3. Kubernetes Pods
+
+## Concept
+
+Pods are the smallest deployable units in Kubernetes.
+
+Each pod runs a Docker container of the application.
+
+
+Command:
+
+```bash
+kubectl get pods
+```
+
 
 ## Running Pods
 
 ![Running Pods](screenshots/pods-running.png)
 
+
+
 ---
 
-## Kubernetes Self-Healing
+# 🔄 4. Kubernetes Self-Healing
+
+## Concept
+
+Kubernetes automatically detects failed pods and recreates them to maintain the desired state.
+
+
+## Test:
+
+Deleted a running pod manually:
+
+```bash
+kubectl delete pod <pod-name>
+```
+
+
+Kubernetes automatically created a new pod.
+
+
+## Self-Healing Result
 
 ![Self Healing](screenshots/self-healing.png)
 
+
+
 ---
 
-## Horizontal Scaling
+# 📈 5. Horizontal Scaling
+
+## Concept
+
+Horizontal scaling increases or decreases the number of application replicas based on requirement.
+
+
+Initial:
+
+```
+2 Replicas
+```
+
+
+Scaled:
+
+```
+5 Replicas
+```
+
+
+Command:
+
+```bash
+kubectl scale deployment cloud-pizza --replicas=5
+```
+
+
+## Scaling Result
 
 ![Horizontal Scaling](screenshots/horizontal-scaling.png)
 
+
+
 ---
+
+# 🌐 6. Run Application
+
+## Start Kubernetes Port Forwarding
+
+```bash
+kubectl port-forward service/cloud-pizza-service 8080:80
+```
+
+
+## Open Application
+
+Click below:
+
+🔗 [Open Cloud Pizza Factory Website](http://localhost:8080/)
+
 
 ## Application Home Page
 
 ![Application Home](screenshots/app-home-page.png)
 
----
+
 
 ## Application Menu Page
 
 ![Application Menu](screenshots/app-menu-page.png)
 
+
+
 ---
 
-# 🎯 Project Outcomes
+# 🎯 Key Learnings
 
-✔ Flask application developed using Python  
-✔ Application containerized using Docker  
-✔ Docker image created successfully  
-✔ Kubernetes Deployment implemented  
-✔ Multiple replicas managed using Kubernetes  
-✔ Self-healing capability demonstrated  
-✔ Horizontal scaling implemented from 2 to 5 replicas  
-✔ Cloud-native deployment workflow understood  
+✔ Built Flask web application  
+✔ Created Docker image  
+✔ Containerized application  
+✔ Deployed application on Kubernetes  
+✔ Implemented Kubernetes self-healing  
+✔ Implemented horizontal scaling  
+✔ Learned container orchestration workflow  
+
 
 ---
 
@@ -244,8 +240,4 @@ http://localhost:8080/
 **Utkarsha Bhokare**
 
 GitHub:
-https://github.com/UtkarshaBhokore47
-
----
-
-⭐ If you find this project interesting, feel free to explore the repository.
+https://github.com/UtkarshaBhokare47
